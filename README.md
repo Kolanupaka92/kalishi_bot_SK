@@ -80,12 +80,18 @@ market will be live.
 ## Roadmap
 
 - [x] Config, risk settings, auth, REST client, market discovery, order book, fees
+- [ ] Risk manager: pre-trade gate with per-check reasons, persisted state (fail closed,
+      atomic writes), manual halt file, reduce-only exits when halted, kill-switch latch
 - [ ] BTC spot feed (Coinbase websocket) + realized volatility
 - [ ] Signal: probability of finishing above the strike, plus momentum/imbalance tilt, EV after fees
-- [ ] Risk manager (pre-trade gate, persisted state, kill-switch latch)
-- [ ] Paper fill engine (conservative fills against the real book, fees, settlement)
-- [ ] Main asyncio loop, trade log, daily report
-- [ ] Phase 2: better model, live trading on demo, then production
+- [ ] Sizing: quarter-Kelly on the fee-adjusted price, skip below $2, cap at $4
+- [ ] Paper fill engine (conservative fills against the real book, fees, settlement) + SQLite trade log
+- [ ] Edge report: Brier score, edge vs. book; no live trading before 200+ paper trades
+- [ ] Kalshi websocket order book (sequence-gap detection, snapshot resync, reconnect)
+- [ ] Phase 2: better model (optional Polymarket cross-check), live trading on demo, then production
+
+Design ideas borrowed from other open-source Kalshi bots are documented in
+[docs/REFERENCES.md](docs/REFERENCES.md).
 
 ## Disclaimer
 
